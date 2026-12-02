@@ -47,6 +47,10 @@ add_filter('rocket_lazyload_excluded_src', function($list) {
 $list []= 'trustindex-asset=';
 return $list;
 });
+add_filter('sgo_rqs_exclude', function($list) {
+$list []= 'trustindex-asset=';
+return $list;
+});
 add_filter('sgo_css_combine_exclude', function($list) {
 foreach (array (
  0 => 'facebook',
@@ -88,6 +92,9 @@ $list []= 'trustindex-feed-widget-css-'. $platform;
 }
 return $list;
 });
+add_filter('css_do_concat', function($doConcat, $handle) {
+return 0 === strpos($handle, 'trustindex-widget-css-') ? false : $doConcat;
+}, 10, 2);
 add_filter('script_loader_tag', function($tag) {
 if (strpos($tag, 'trustindex') !== false && strpos($tag, '/loader') !== false) {
 $tag = preg_replace('/ (crossorigin|integrity|consent-required|consent-by|consent-id)=[\'"][^\'"]+[\'"]/m', '', $tag);

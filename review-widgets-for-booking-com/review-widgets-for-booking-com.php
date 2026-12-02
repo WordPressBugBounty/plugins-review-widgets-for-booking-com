@@ -9,7 +9,7 @@ Author: Trustindex.io <support@trustindex.io>
 Author URI: https://www.trustindex.io/
 Contributors: trustindex
 License: GPLv2 or later
-Version: 15.0
+Version: 15.1
 Requires at least: 6.2
 Requires PHP: 7.2
 Text Domain: review-widgets-for-booking-com
@@ -22,7 +22,7 @@ Copyright 2019 Trustindex Kft (email: support@trustindex.io)
 defined( 'ABSPATH' ) or die( 'No script kiddies please!' );
 require_once plugin_dir_path(__FILE__) . 'include' . DIRECTORY_SEPARATOR . 'cache-plugin-filters.php';
 require_once plugin_dir_path(__FILE__) . 'trustindex-plugin.class.php';
-$trustindex_pm_booking = new TrustindexPlugin_booking("booking", __FILE__, "15.0", "Widgets for Booking.com Reviews", "Booking.com");
+$trustindex_pm_booking = new TrustindexPlugin_booking("booking", __FILE__, "15.1", "Widgets for Booking.com Reviews", "Booking.com");
 $pluginManager = 'TrustindexPlugin_booking';
 $pluginManagerInstance = $trustindex_pm_booking;
 add_action('admin_init', function() { ob_start(); });
@@ -105,7 +105,7 @@ ob_start([$pluginManagerInstance, 'removeWidgetHtmlWrappers']);
 }, 1001);
 }
 add_filter('style_loader_tag', function($tag, $handle) use($pluginManagerInstance) {
-if (0 !== strpos($handle, 'trustindex-widget-css-')) {
+if (0 !== strpos($handle, 'trustindex-widget-css-') || false !== strpos($handle, ',')) {
 return $tag;
 }
 return $pluginManagerInstance->addOptimizerOptOutAttributes($pluginManagerInstance->preloadWidgetStylesheetTag($tag));
